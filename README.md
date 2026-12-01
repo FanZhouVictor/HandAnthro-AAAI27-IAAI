@@ -9,12 +9,12 @@
 <p align="center">
   <b>AAAI 2027 Innovative Applications of AI Submission</b><br>
   <a href="https://aaai.org/conference/aaai/aaai-27/iaai-27-call/">Thirty-Ninth Annual Conference on Innovative Applications of Artificial Intelligence (IAAI-27)</a><br>
-  Emerging Applications of AI track
+  Emerging Applications of AI track · <b>Oral presentation</b>
 </p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2609.37855"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2609.37855-b31b1b?logo=arxiv&logoColor=white"></a>
-  <a href="https://aaai.org/conference/aaai/aaai-27/iaai-27-call/"><img alt="AAAI 2027, IAAI-27" src="https://img.shields.io/badge/AAAI%202027-IAAI--27-1f6feb"></a>
+  <a href="https://aaai.org/conference/aaai/aaai-27/iaai-27-call/"><img alt="AAAI 2027, IAAI-27 oral" src="https://img.shields.io/badge/AAAI%202027-IAAI--27%20Oral-1f6feb"></a>
   <a href="https://huggingface.co/VictorFanZhou/HandAnthro"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Model-ffcc4d?logo=huggingface&logoColor=black"></a>
   <a href="LICENSE"><img alt="License: non-commercial" src="https://img.shields.io/badge/License-Non--commercial-lightgrey"></a>
   <img alt="Python 3.10" src="https://img.shields.io/badge/Python-3.10-3776ab?logo=python&logoColor=white">
@@ -87,17 +87,53 @@ The pipeline was built up in four steps. A0 predicts landmarks on the original p
 
 <p align="center"><em>Representative outputs across the four progressive configurations.</em></p>
 
-### Each stage against alternatives
+Refinement (A2 to A3) lowers the mean landmark error on 45 annotated images from 11.18 px to 7.83 px, a 29.9% improvement. The dimension MAE stays about the same: 3.707 mm without refinement and 3.804 mm with it.
 
-| Stage | Measure | HandAnthro | Alternative |
-|---|---|---:|---|
-| Perspective rectification | Captures completed | 704 / 720 | 412 / 720 (Canny–Hough baseline) |
-| Perspective rectification | MAE on the 406 captures both completed | 3.66 mm | 10.68 mm |
-| Background whitening | MAE on the 704 rectified captures | 3.80 mm | 4.26–4.71 mm (REMBG, BackgroundRemover, CarveKit) |
-| Background whitening | Time per image | 17 ms | 93–379 ms |
-| Landmark refinement | Mean landmark error on 45 annotated images | 7.83 px | 11.18 px without refinement |
+### Comparison with baselines
 
-Refinement improves landmark placement by 29.9%. The dimension MAE stays about the same: 3.707 mm without refinement and 3.804 mm with it.
+To test a stage, it was swapped for a baseline while the rest of the pipeline stayed the same.
+
+#### Perspective rectification vs. CH-PR
+
+**Baseline.** CH-PR (Canny–Hough perspective rectification) is a learning-free method. It detects edges with the Canny detector, extracts line segments with the probabilistic Hough transform, fits the four sides of the paper, and warps the image from their corner intersections. It replaces HandAnthro's whole rectification stage.
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/assets/pr_handanthro.jpg" height="270" alt="HandAnthro: the detected quadrilateral follows the paper sheet"><br><sub>HandAnthro</sub></td>
+    <td align="center"><img src="docs/assets/pr_chpr.jpg" height="270" alt="CH-PR: the detected quadrilateral misses the paper sheet"><br><sub>CH-PR baseline</sub></td>
+    <td align="center"><img src="docs/assets/pr_mae.jpg" height="270" alt="Bar chart: MAE of 3.66 mm for HandAnthro and 10.68 mm for CH-PR on 406 matched captures"><br><sub>Error on the captures both completed</sub></td>
+  </tr>
+</table>
+
+| | HandAnthro | CH-PR |
+|---|---:|---:|
+| Captures completed (of 720) | **704** | 412 |
+| MAE on the 406 captures both completed | **3.66 mm** | 10.68 mm |
+
+#### Background whitening vs. three background-removal tools
+
+**Baselines.** REMBG, BackgroundRemover, and CarveKit are off-the-shelf background-removal tools. Each replaced HandAnthro's background-whitening stage on the same 704 rectified images, with rectification, landmark prediction, and refinement unchanged. HandAnthro instead reuses the hand mask already produced during rectification.
+
+<p align="center">
+  <img src="docs/assets/bw_comparison.jpg" width="820" alt="Two input photos and the background-whitened results from HandAnthro, REMBG, BackgroundRemover and CarveKit">
+</p>
+
+<p align="center"><em>Representative images. The three baselines often keep shadows between the fingers, which blurs the hand boundary; HandAnthro gives a clean separation.</em></p>
+
+| Method | MAE (mm) | Time per image (ms) |
+|---|---:|---:|
+| **HandAnthro** | **3.80** | **17** |
+| REMBG | 4.26 | 93 |
+| BackgroundRemover | 4.26 | 188 |
+| CarveKit | 4.71 | 379 |
+
+<p align="center">
+  <img src="docs/assets/bw_runtime.png" width="440" alt="Scatter plot of background-stage runtime against dimension MAE: HandAnthro at 17 ms and 3.80 mm, the three baselines slower and less accurate">
+</p>
+
+<p align="center"><em>Runtime of the background stage against dimension error on the 704 complete captures (NVIDIA RTX 4000 Ada GPU; the time axis is logarithmic).</em></p>
+
+The speed comes from reusing the mask. Run from scratch on each rectified image, HandAnthro's segmentation took 1213 ms, against 93 ms for REMBG.
 
 ### Field pilot
 
@@ -361,7 +397,7 @@ Participant-level study images, measurements, caliper readings, landmark annotat
 
 The code in this repository is released under the [PolyForm Noncommercial License 1.0.0](LICENSE): it may be used, modified, and shared for non-commercial purposes only. The trained HandAnthro landmark weights are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Third-party components have their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the upstream distributions.
 
-The paper has been accepted at IAAI-27; the proceedings version is not yet published. Until it is, please cite the arXiv version (also recorded in [CITATION.cff](CITATION.cff)):
+The paper has been accepted at IAAI-27 as an oral presentation; the proceedings version is not yet published. Until it is, please cite the arXiv version (also recorded in [CITATION.cff](CITATION.cff)):
 
 ```bibtex
 @article{zhou2026handanthro,
