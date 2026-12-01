@@ -1,0 +1,30 @@
+================================================================================
+BATCH PROCESSING SUMMARY
+================================================================================
+Start Time:           2026-12-01 10:37:24
+End Time:             2026-12-01 10:37:47
+Total Duration:       22.2 seconds (22s)
+
+Input Directory:      sample_input
+Output Directory:     sample_output/without_post_processing
+Paper Detection:      adaptive_v2
+Processing Mode:      A2 (without post-processing)
+
+================================================================================
+RESULTS
+================================================================================
+Total Images:         1
+Successful:           1  (100.0%)
+Failed:               0  (0.0%)
+
+Average Time:         22.19 seconds per image
+Total Time:           22.2 seconds
+
+================================================================================
+SUCCESSFUL IMAGES (1)
+================================================================================
+✓ sampleinput1.png                                   (22.2s)
+
+================================================================================
+Logs saved to: sample_output/without_post_processing/batch_logs
+================================================================================

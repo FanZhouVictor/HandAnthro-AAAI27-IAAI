@@ -1,0 +1,264 @@
+{
+  "metadata": {
+    "source": "pipeline_prediction",
+    "export_date": "2026-12-01 10:37:17",
+    "pipeline_mode": "A3 (with post-processing)",
+    "coordinate_unit": "pixels",
+    "num_keypoints": 41,
+    "keypoint_names": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "W1",
+      "W2",
+      "P1",
+      "P2",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "RO1",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "RO2",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "RO3",
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7"
+    ]
+  },
+  "image_info": {
+    "input_file": "rmbg.jpg",
+    "image_width": 720,
+    "image_height": 932
+  },
+  "keypoints": {
+    "T1": {
+      "x": 694.0,
+      "y": 428.0,
+      "visibility": 2
+    },
+    "T2": {
+      "x": 642.0,
+      "y": 504.0,
+      "visibility": 2
+    },
+    "T3": {
+      "x": 588.0,
+      "y": 454.0,
+      "visibility": 2
+    },
+    "T4": {
+      "x": 524.0,
+      "y": 654.0,
+      "visibility": 2
+    },
+    "T5": {
+      "x": 499.031,
+      "y": 510.902,
+      "visibility": 2
+    },
+    "T6": {
+      "x": 509.0,
+      "y": 579.0,
+      "visibility": 2
+    },
+    "W1": {
+      "x": 445.0,
+      "y": 746.0,
+      "visibility": 2
+    },
+    "W2": {
+      "x": 210.0,
+      "y": 751.0,
+      "visibility": 2
+    },
+    "P1": {
+      "x": 455.0,
+      "y": 431.0,
+      "visibility": 2
+    },
+    "P2": {
+      "x": 147.0,
+      "y": 514.0,
+      "visibility": 2
+    },
+    "I1": {
+      "x": 473.0,
+      "y": 122.0,
+      "visibility": 2
+    },
+    "I2": {
+      "x": 481.0,
+      "y": 206.0,
+      "visibility": 2
+    },
+    "I3": {
+      "x": 428.0,
+      "y": 194.0,
+      "visibility": 2
+    },
+    "I4": {
+      "x": 469.0,
+      "y": 278.0,
+      "visibility": 2
+    },
+    "I5": {
+      "x": 407.0,
+      "y": 259.0,
+      "visibility": 2
+    },
+    "I6": {
+      "x": 450.0,
+      "y": 367.0,
+      "visibility": 2
+    },
+    "I7": {
+      "x": 380.0,
+      "y": 335.0,
+      "visibility": 2
+    },
+    "RO1": {
+      "x": 373.0,
+      "y": 342.0,
+      "visibility": 2
+    },
+    "M1": {
+      "x": 326.0,
+      "y": 68.0,
+      "visibility": 2
+    },
+    "M2": {
+      "x": 354.0,
+      "y": 160.0,
+      "visibility": 2
+    },
+    "M3": {
+      "x": 297.0,
+      "y": 161.0,
+      "visibility": 2
+    },
+    "M4": {
+      "x": 355.0,
+      "y": 246.0,
+      "visibility": 2
+    },
+    "M5": {
+      "x": 289.0,
+      "y": 244.0,
+      "visibility": 2
+    },
+    "M6": {
+      "x": 361.0,
+      "y": 347.0,
+      "visibility": 2
+    },
+    "M7": {
+      "x": 280.0,
+      "y": 341.0,
+      "visibility": 2
+    },
+    "RO2": {
+      "x": 278.003,
+      "y": 348.465,
+      "visibility": 2
+    },
+    "R1": {
+      "x": 174.0,
+      "y": 119.0,
+      "visibility": 2
+    },
+    "R2": {
+      "x": 221.0,
+      "y": 201.0,
+      "visibility": 2
+    },
+    "R3": {
+      "x": 168.0,
+      "y": 219.0,
+      "visibility": 2
+    },
+    "R4": {
+      "x": 248.672,
+      "y": 276.475,
+      "visibility": 2
+    },
+    "R5": {
+      "x": 184.0,
+      "y": 295.0,
+      "visibility": 2
+    },
+    "R6": {
+      "x": 275.269,
+      "y": 349.976,
+      "visibility": 2
+    },
+    "R7": {
+      "x": 207.731,
+      "y": 392.024,
+      "visibility": 2
+    },
+    "RO3": {
+      "x": 193.0,
+      "y": 395.0,
+      "visibility": 2
+    },
+    "L1": {
+      "x": 24.0,
+      "y": 286.0,
+      "visibility": 2
+    },
+    "L2": {
+      "x": 93.0,
+      "y": 327.0,
+      "visibility": 2
+    },
+    "L3": {
+      "x": 55.0,
+      "y": 360.0,
+      "visibility": 2
+    },
+    "L4": {
+      "x": 131.0,
+      "y": 365.0,
+      "visibility": 2
+    },
+    "L5": {
+      "x": 93.0,
+      "y": 405.0,
+      "visibility": 2
+    },
+    "L6": {
+      "x": 178.0,
+      "y": 398.0,
+      "visibility": 2
+    },
+    "L7": {
+      "x": 134.0,
+      "y": 461.0,
+      "visibility": 2
+    }
+  }
+}

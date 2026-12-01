@@ -1,0 +1,208 @@
+{
+  "count": 41,
+  "export_order": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "W1",
+    "W2",
+    "P1",
+    "P2",
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "RO1",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "RO2",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "RO3",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7"
+  ],
+  "anatomical_groups": {
+    "Thumb": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "Index": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+    ],
+    "Middle": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "Ring": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "Little": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7"
+    ],
+    "Root": [
+      "RO1",
+      "RO2",
+      "RO3"
+    ],
+    "Palm": [
+      "P1",
+      "P2"
+    ],
+    "Wrist": [
+      "W1",
+      "W2"
+    ]
+  },
+  "derived_midpoints": {
+    "MFKT": [
+      "T2",
+      "T3"
+    ],
+    "MFKI": [
+      "I2",
+      "I3"
+    ],
+    "MSKI": [
+      "I4",
+      "I5"
+    ],
+    "MTKI": [
+      "I6",
+      "I7"
+    ],
+    "MFKM": [
+      "M2",
+      "M3"
+    ],
+    "MSKM": [
+      "M4",
+      "M5"
+    ],
+    "MTKM": [
+      "M6",
+      "M7"
+    ],
+    "MFKR": [
+      "R2",
+      "R3"
+    ],
+    "MSKR": [
+      "R4",
+      "R5"
+    ],
+    "MTKR": [
+      "R6",
+      "R7"
+    ],
+    "MFKL": [
+      "L2",
+      "L3"
+    ],
+    "MSKL": [
+      "L4",
+      "L5"
+    ],
+    "MTKL": [
+      "L6",
+      "L7"
+    ],
+    "MoW": [
+      "W1",
+      "W2"
+    ]
+  },
+  "note": "41 directly predicted anthropometry-specific landmarks; 14 midpoints are derived deterministically. Canonical frame 720x932 px; scale 932 px = 11 in (US Letter height).",
+  "model_index_order": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "P1",
+    "P2",
+    "W1",
+    "W2",
+    "RO1",
+    "RO2",
+    "RO3"
+  ],
+  "ordering_note": "export_order is the JSON/Excel landmark order. model_index_order is the zero-based YOLO tensor index order. Predictions are mapped by landmark name before export."
+}

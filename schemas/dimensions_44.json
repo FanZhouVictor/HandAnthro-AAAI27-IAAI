@@ -1,0 +1,403 @@
+{
+  "count": 44,
+  "dimensions": [
+    {
+      "id": "D1",
+      "endpoints": [
+        "T2",
+        "T3"
+      ],
+      "key": "T2_to_T3",
+      "group": "finger_width"
+    },
+    {
+      "id": "D2",
+      "endpoints": [
+        "T4",
+        "T5"
+      ],
+      "key": "T4_to_T5",
+      "group": "finger_width"
+    },
+    {
+      "id": "D3",
+      "endpoints": [
+        "T1",
+        "MFKT"
+      ],
+      "key": "T1_to_MFKT",
+      "group": "finger_length"
+    },
+    {
+      "id": "D4",
+      "endpoints": [
+        "MFKT",
+        "T6"
+      ],
+      "key": "MFKT_to_T6",
+      "group": "finger_length"
+    },
+    {
+      "id": "D5",
+      "endpoints": [
+        "T1",
+        "T6"
+      ],
+      "key": "T1_to_T6",
+      "group": "finger_length"
+    },
+    {
+      "id": "D6",
+      "endpoints": [
+        "I2",
+        "I3"
+      ],
+      "key": "I2_to_I3",
+      "group": "finger_width"
+    },
+    {
+      "id": "D7",
+      "endpoints": [
+        "I4",
+        "I5"
+      ],
+      "key": "I4_to_I5",
+      "group": "finger_width"
+    },
+    {
+      "id": "D8",
+      "endpoints": [
+        "I6",
+        "I7"
+      ],
+      "key": "I6_to_I7",
+      "group": "finger_width"
+    },
+    {
+      "id": "D9",
+      "endpoints": [
+        "I1",
+        "MFKI"
+      ],
+      "key": "I1_to_MFKI",
+      "group": "finger_length"
+    },
+    {
+      "id": "D10",
+      "endpoints": [
+        "MFKI",
+        "MSKI"
+      ],
+      "key": "MFKI_to_MSKI",
+      "group": "finger_length"
+    },
+    {
+      "id": "D11",
+      "endpoints": [
+        "MSKI",
+        "MTKI"
+      ],
+      "key": "MSKI_to_MTKI",
+      "group": "finger_length"
+    },
+    {
+      "id": "D12",
+      "endpoints": [
+        "I1",
+        "MTKI"
+      ],
+      "key": "I1_to_MTKI",
+      "group": "finger_length"
+    },
+    {
+      "id": "D13",
+      "endpoints": [
+        "M2",
+        "M3"
+      ],
+      "key": "M2_to_M3",
+      "group": "finger_width"
+    },
+    {
+      "id": "D14",
+      "endpoints": [
+        "M4",
+        "M5"
+      ],
+      "key": "M4_to_M5",
+      "group": "finger_width"
+    },
+    {
+      "id": "D15",
+      "endpoints": [
+        "M6",
+        "M7"
+      ],
+      "key": "M6_to_M7",
+      "group": "finger_width"
+    },
+    {
+      "id": "D16",
+      "endpoints": [
+        "M1",
+        "MFKM"
+      ],
+      "key": "M1_to_MFKM",
+      "group": "finger_length"
+    },
+    {
+      "id": "D17",
+      "endpoints": [
+        "MFKM",
+        "MSKM"
+      ],
+      "key": "MFKM_to_MSKM",
+      "group": "finger_length"
+    },
+    {
+      "id": "D18",
+      "endpoints": [
+        "MSKM",
+        "MTKM"
+      ],
+      "key": "MSKM_to_MTKM",
+      "group": "finger_length"
+    },
+    {
+      "id": "D19",
+      "endpoints": [
+        "M1",
+        "MTKM"
+      ],
+      "key": "M1_to_MTKM",
+      "group": "finger_length"
+    },
+    {
+      "id": "D20",
+      "endpoints": [
+        "R2",
+        "R3"
+      ],
+      "key": "R2_to_R3",
+      "group": "finger_width"
+    },
+    {
+      "id": "D21",
+      "endpoints": [
+        "R4",
+        "R5"
+      ],
+      "key": "R4_to_R5",
+      "group": "finger_width"
+    },
+    {
+      "id": "D22",
+      "endpoints": [
+        "R6",
+        "R7"
+      ],
+      "key": "R6_to_R7",
+      "group": "finger_width"
+    },
+    {
+      "id": "D23",
+      "endpoints": [
+        "R1",
+        "MFKR"
+      ],
+      "key": "R1_to_MFKR",
+      "group": "finger_length"
+    },
+    {
+      "id": "D24",
+      "endpoints": [
+        "MFKR",
+        "MSKR"
+      ],
+      "key": "MFKR_to_MSKR",
+      "group": "finger_length"
+    },
+    {
+      "id": "D25",
+      "endpoints": [
+        "MSKR",
+        "MTKR"
+      ],
+      "key": "MSKR_to_MTKR",
+      "group": "finger_length"
+    },
+    {
+      "id": "D26",
+      "endpoints": [
+        "R1",
+        "MTKR"
+      ],
+      "key": "R1_to_MTKR",
+      "group": "finger_length"
+    },
+    {
+      "id": "D27",
+      "endpoints": [
+        "L2",
+        "L3"
+      ],
+      "key": "L2_to_L3",
+      "group": "finger_width"
+    },
+    {
+      "id": "D28",
+      "endpoints": [
+        "L4",
+        "L5"
+      ],
+      "key": "L4_to_L5",
+      "group": "finger_width"
+    },
+    {
+      "id": "D29",
+      "endpoints": [
+        "L6",
+        "L7"
+      ],
+      "key": "L6_to_L7",
+      "group": "finger_width"
+    },
+    {
+      "id": "D30",
+      "endpoints": [
+        "L1",
+        "MFKL"
+      ],
+      "key": "L1_to_MFKL",
+      "group": "finger_length"
+    },
+    {
+      "id": "D31",
+      "endpoints": [
+        "MFKL",
+        "MSKL"
+      ],
+      "key": "MFKL_to_MSKL",
+      "group": "finger_length"
+    },
+    {
+      "id": "D32",
+      "endpoints": [
+        "MSKL",
+        "MTKL"
+      ],
+      "key": "MSKL_to_MTKL",
+      "group": "finger_length"
+    },
+    {
+      "id": "D33",
+      "endpoints": [
+        "L1",
+        "MTKL"
+      ],
+      "key": "L1_to_MTKL",
+      "group": "finger_length"
+    },
+    {
+      "id": "D34",
+      "endpoints": [
+        "P1",
+        "P2"
+      ],
+      "key": "P1_to_P2",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D35",
+      "endpoints": [
+        "W1",
+        "W2"
+      ],
+      "key": "W1_to_W2",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D36",
+      "endpoints": [
+        "T6",
+        "MoW"
+      ],
+      "key": "T6_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D37",
+      "endpoints": [
+        "T5",
+        "MoW"
+      ],
+      "key": "T5_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D38",
+      "endpoints": [
+        "MTKI",
+        "MoW"
+      ],
+      "key": "MTKI_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D39",
+      "endpoints": [
+        "RO1",
+        "MoW"
+      ],
+      "key": "RO1_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D40",
+      "endpoints": [
+        "MTKM",
+        "MoW"
+      ],
+      "key": "MTKM_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D41",
+      "endpoints": [
+        "RO2",
+        "MoW"
+      ],
+      "key": "RO2_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D42",
+      "endpoints": [
+        "MTKR",
+        "MoW"
+      ],
+      "key": "MTKR_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D43",
+      "endpoints": [
+        "RO3",
+        "MoW"
+      ],
+      "key": "RO3_to_MoW",
+      "group": "palm_and_wrist"
+    },
+    {
+      "id": "D44",
+      "endpoints": [
+        "MTKL",
+        "MoW"
+      ],
+      "key": "MTKL_to_MoW",
+      "group": "palm_and_wrist"
+    }
+  ],
+  "unit": "mm",
+  "conversion": "mm = px * 25.4 / (932/11)"
+}

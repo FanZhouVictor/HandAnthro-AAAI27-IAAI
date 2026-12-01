@@ -1,0 +1,12 @@
+# Aggregated study results are kept locally and not published.
+aggregate_results/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Downloaded model checkpoints (default cache location)
+models/

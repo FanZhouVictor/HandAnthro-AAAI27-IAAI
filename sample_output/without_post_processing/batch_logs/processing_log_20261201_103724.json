@@ -1,0 +1,35 @@
+{
+  "batch_info": {
+    "start_time": "2026-12-01 10:37:24",
+    "status": "completed",
+    "input_directory": "sample_input",
+    "output_directory": "sample_output/without_post_processing",
+    "paper_detection_method": "adaptive_v2",
+    "post_processing_enabled": false,
+    "end_time": "2026-12-01 10:37:47",
+    "total_duration_seconds": 22.19
+  },
+  "summary": {
+    "total_images": 1,
+    "processed": 1,
+    "successful": 1,
+    "failed": 0,
+    "success_rate": 100.0,
+    "average_time_per_image": 22.19
+  },
+  "error_breakdown": {},
+  "results": [
+    {
+      "image_name": "sampleinput1.png",
+      "status": "success",
+      "execution_time_seconds": 22.19,
+      "timestamp": "2026-12-01 10:37:47",
+      "output_path": "sample_output/without_post_processing/sampleinput1",
+      "stage_timings": {
+        "perspective_transform_seconds": 20.76,
+        "background_removal_seconds": 0.02,
+        "inference_and_results_seconds": 0.66
+      }
+    }
+  ]
+}
