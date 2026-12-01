@@ -1,10 +1,156 @@
-# HandAnthro
+<h1 align="center">HandAnthro: Automated Hand Anthropometry from a Single Image</h1>
 
-Code and supporting resources for **HandAnthro: Automated Hand Anthropometry from a Single Image**, accepted at IAAI-27 (Emerging Applications of AI track). Paper: [arXiv:2609.37855](https://arxiv.org/abs/2609.37855).
+<p align="center">
+  Fan Zhou<sup>1</sup> · Shuairan Chen<sup>1</sup> · Mengying Zhang<sup>1</sup> · Yulin Wu<sup>1</sup> · Sadegh Jafari<sup>1</sup><br>
+  Sixing Yu<sup>2</sup> · Rui Li<sup>1</sup> · Ali Jannesari<sup>1</sup> · Guowen Song<sup>1</sup><br>
+  <sup>1</sup>Iowa State University &nbsp;&nbsp; <sup>2</sup>Microsoft
+</p>
 
-**Authors:** Fan Zhou, Shuairan Chen, Mengying Zhang, Yulin Wu, Sadegh Jafari, Sixing Yu, Rui Li, Ali Jannesari, and Guowen Song. Affiliations and author order follow the paper; see [CITATION.cff](CITATION.cff).
+<p align="center">
+  <b>To appear in the Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)</b><br>
+  IAAI-27 Technical Track on Emerging Applications of AI
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2609.37855"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2609.37855-b31b1b?logo=arxiv&logoColor=white"></a>
+  <a href="https://aaai.org/conference/aaai/aaai-27/iaai-27-call/"><img alt="AAAI-27 Proceedings, IAAI track" src="https://img.shields.io/badge/AAAI--27%20Proceedings-IAAI%20track-1f6feb"></a>
+  <a href="https://huggingface.co/VictorFanZhou/HandAnthro"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Model-ffcc4d?logo=huggingface&logoColor=black"></a>
+  <a href="LICENSE"><img alt="License: non-commercial" src="https://img.shields.io/badge/License-Non--commercial-lightgrey"></a>
+  <img alt="Python 3.10" src="https://img.shields.io/badge/Python-3.10-3776ab?logo=python&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#results">Results</a> ·
+  <a href="#example">Example</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#license-and-citation">Citation</a>
+</p>
+
+<p align="center">
+  <img src="docs/assets/workflow.jpg" width="820" alt="HandAnthro workflow: a phone photo of a hand on paper is rectified, background-whitened, landmarked, refined, and returned as 44 measurements">
+</p>
+
+<p align="center"><em>From one smartphone photo to 44 hand measurements: (a) capture in the mobile app, (b) perspective rectification, (c) background whitening, (d) landmark prediction, (e) geometry-constrained refinement, (f) the 44 dimensions shown to the user.</em></p>
 
 HandAnthro estimates 44 projected two-dimensional hand measurements, in millimetres, from one palm-up photograph of a hand on US Letter paper. It predicts 41 anatomical landmarks and derives 14 midpoints. The evaluated landmark model is **YOLOv11x-pose**. The other pretrained components are **SAM-HQ ViT-H** and **LaMa image inpainting**.
+
+## Highlights
+
+- **One photo in, 44 measurements out.** A smartphone and a sheet of US Letter paper are all the capture equipment needed, and landmarks are placed automatically.
+- **3.80 mm mean absolute error against calipers**, averaged over 44 dimensions on 704 captures from 45 held-out participants.
+- **97.8% of controlled captures completed** (704 of 720) across two smartphones, two backgrounds, and two camera angles, and 97.0% (260 of 268) in a researcher-assisted firefighter field pilot.
+- **About 4 seconds per image on a GPU** and 26 seconds on an Apple M3 processor, against an operator-estimated 15 minutes per hand with calipers.
+
+## Results
+
+All numbers are from the paper and its [appendix](appendix.pdf).
+
+### Accuracy against calipers
+
+The controlled evaluation used 45 held-out participants with 16 captures each; 704 of the 720 captures produced complete outputs. The reference is the mean of two trained operators' caliper measurements.
+
+| Hand region | Dimensions | MAE (mm) |
+|---|---:|---:|
+| **All** | 44 | **3.80** |
+| Non-thumb fingers | 28 | 2.48 |
+| Thumb | 5 | 6.04 |
+| Palm and wrist | 11 | 6.17 |
+
+<p align="center">
+  <img src="docs/assets/error_map.jpg" width="760" alt="Left: box plot of per-dimension MAE with mean 3.80 mm. Right: a hand with each measured line coloured by its error">
+</p>
+
+<p align="center"><em>Per-dimension error on the 704 complete captures. Left: distribution over the 44 dimensions (median 3.45 mm, mean 3.80 mm). Right: each measured line coloured by its error.</em></p>
+
+### Across capture conditions
+
+<p align="center">
+  <img src="docs/assets/capture_conditions.png" width="420" alt="Bar charts: MAE of 3.83 mm on Android, 3.78 mm on iPhone, 3.80 mm on both backgrounds, 4.18 mm top-down and 3.44 mm oblique; within-person changes of 0.46, 0.88 and 2.36 mm">
+</p>
+
+Accuracy is nearly the same on the two smartphones (3.83 and 3.78 mm) and on the two backgrounds (3.80 mm each). Camera angle matters most: 4.18 mm top-down against 3.44 mm oblique.
+
+### What each stage adds
+
+The pipeline was built up in four steps. A0 predicts landmarks on the original photo, A1 adds perspective rectification, A2 adds background whitening, and A3 adds geometry-constrained refinement.
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/assets/ablation_a0.jpg" width="190" alt="A0: landmarks predicted on the original photo, with several lines far off the hand"><br><sub>A0: original photo</sub></td>
+    <td align="center"><img src="docs/assets/ablation_a1.jpg" width="190" alt="A1: landmarks after perspective rectification"><br><sub>A1: + perspective rectification</sub></td>
+    <td align="center"><img src="docs/assets/ablation_a2.jpg" width="190" alt="A2: landmarks after background whitening"><br><sub>A2: + background whitening</sub></td>
+    <td align="center"><img src="docs/assets/ablation_a3.jpg" width="190" alt="A3: landmarks after geometry-constrained refinement"><br><sub>A3: + refinement</sub></td>
+  </tr>
+</table>
+
+<p align="center"><em>Representative outputs across the four progressive configurations.</em></p>
+
+### Each stage against alternatives
+
+| Stage | Measure | HandAnthro | Alternative |
+|---|---|---:|---|
+| Perspective rectification | Captures completed | 704 / 720 | 412 / 720 (Canny–Hough baseline) |
+| Perspective rectification | MAE on the 406 captures both completed | 3.66 mm | 10.68 mm |
+| Background whitening | MAE on the 704 rectified captures | 3.80 mm | 4.26–4.71 mm (REMBG, BackgroundRemover, CarveKit) |
+| Background whitening | Time per image | 17 ms | 93–379 ms |
+| Landmark refinement | Mean landmark error on 45 annotated images | 7.83 px | 11.18 px without refinement |
+
+Refinement improves landmark placement by 29.9%. The dimension MAE stays about the same: 3.707 mm without refinement and 3.804 mm with it.
+
+### Field pilot
+
+In a researcher-assisted mobile-app pilot with firefighters, HandAnthro returned all 44 dimensions for 260 of 268 retained images (97.0%). Sex-specific group means differed from an independent national firefighter reference by 2.40 mm on average across 28 comparisons. This checks population-level plausibility, not individual accuracy.
+
+## Example
+
+The repository includes one runnable example, a photograph of an author's own hand, with its reference outputs in [`sample_output/`](sample_output/).
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/assets/sample_input_preview.jpg" width="190" alt="Input photo of a hand on paper"><br><sub>Input photo</sub></td>
+    <td align="center"><img src="sample_output/with_post_processing/sampleinput1/pt.jpg" width="190" alt="Perspective-rectified image"><br><sub>Rectified</sub></td>
+    <td align="center"><img src="sample_output/with_post_processing/sampleinput1/rmbg.jpg" width="190" alt="Background-whitened image"><br><sub>Background whitened</sub></td>
+    <td align="center"><img src="sample_output/with_post_processing/sampleinput1/visualization.jpg" width="190" alt="41 landmarks and 44 dimensions drawn on the hand"><br><sub>41 landmarks, 44 dimensions</sub></td>
+  </tr>
+</table>
+
+Measurements are written to `results.xlsx`. Four of the 44 rows for this example:
+
+| Dimension | Endpoints | Value (mm) |
+|---|---|---:|
+| Thumb length | `T1_to_T6` | 71.6 |
+| Index finger first-knuckle width | `I2_to_I3` | 16.3 |
+| Hand width | `P1_to_P2` | 95.6 |
+| Wrist width | `W1_to_W2` | 70.5 |
+
+## How it works
+
+<p align="center">
+  <img src="docs/assets/rectification.jpg" width="820" alt="Rectification steps: input image, paper mask, hand mask, dilated mask, inpainted paper, detected quadrilateral, rectified image">
+</p>
+
+<p align="center"><em>Occlusion-aware perspective rectification. The wrist hides part of the paper edge, so the paper mask is completed by inpainting before the four corners are detected.</em></p>
+
+<p align="center">
+  <img src="docs/assets/refinement.jpg" width="520" alt="Diagram: predicted finger landmarks are rotated and scaled about the finger root so that the tip lies on the contour">
+</p>
+
+<p align="center"><em>Geometry-constrained refinement. Each finger's predicted landmarks are rotated and scaled about the finger root so that the tip lies on the hand contour.</em></p>
+
+The stage-by-stage modules are listed under [Pipeline](#pipeline).
+
+## Quick start
+
+```bash
+git clone https://github.com/FanZhouVictor/HandAnthro-AAAI27-IAAI.git
+cd HandAnthro-AAAI27-IAAI
+python3.10 -m venv ../handanthro-env && source ../handanthro-env/bin/activate
+python -m pip install -r requirements.txt
+python main.py --input sample_input/ --output ../handanthro_demo_outputs/ --device cpu
+```
+
+The first run downloads the model checkpoints (several gigabytes). On Windows, double-click `setup_windows.bat` instead. Full installation notes, model sources, and troubleshooting follow.
 
 > **Run every command from the repository root**, the folder that contains this README, `main.py`, and `requirements.txt`. From any other folder the commands fail: `requirements.txt`, `main.py`, and `sample_input/` are not found, and the `../` paths used for the environment and outputs resolve to the wrong place.
 >
