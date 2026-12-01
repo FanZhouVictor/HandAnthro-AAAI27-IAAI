@@ -7,13 +7,14 @@
 </p>
 
 <p align="center">
-  <b>To appear in the Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)</b><br>
-  IAAI-27 Technical Track on Emerging Applications of AI
+  <b>AAAI 2027 Innovative Applications of AI Submission</b><br>
+  <a href="https://aaai.org/conference/aaai/aaai-27/iaai-27-call/">Thirty-Ninth Annual Conference on Innovative Applications of Artificial Intelligence (IAAI-27)</a><br>
+  Emerging Applications of AI track
 </p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2609.37855"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2609.37855-b31b1b?logo=arxiv&logoColor=white"></a>
-  <a href="https://aaai.org/conference/aaai/aaai-27/iaai-27-call/"><img alt="AAAI-27 Proceedings, IAAI track" src="https://img.shields.io/badge/AAAI--27%20Proceedings-IAAI%20track-1f6feb"></a>
+  <a href="https://aaai.org/conference/aaai/aaai-27/iaai-27-call/"><img alt="AAAI 2027, IAAI-27" src="https://img.shields.io/badge/AAAI%202027-IAAI--27-1f6feb"></a>
   <a href="https://huggingface.co/VictorFanZhou/HandAnthro"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Model-ffcc4d?logo=huggingface&logoColor=black"></a>
   <a href="LICENSE"><img alt="License: non-commercial" src="https://img.shields.io/badge/License-Non--commercial-lightgrey"></a>
   <img alt="Python 3.10" src="https://img.shields.io/badge/Python-3.10-3776ab?logo=python&logoColor=white">
